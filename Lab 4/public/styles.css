@@ -1,0 +1,425 @@
+/* Lab 03 — Web Engineering */
+
+@layer reset, base, components, utilities;
+
+/* TASK 1: Reset, box sizing and logical properties */
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body,
+  h1,
+  h2,
+  p,
+  figure {
+    margin: 0;
+  }
+}
+
+/* TASK 5, 6, 9, 10: Tokens, typography, colors and dark mode */
+@layer base {
+  :root {
+    color-scheme: light dark;
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 1rem;
+    --space-4: 1.5rem;
+    --space-5: 2rem;
+
+    --color-bg: light-dark(white, oklch(18% 0.02 255));
+    --color-text: light-dark(oklch(20% 0.02 255), oklch(95% 0.01 255));
+    --color-accent: light-dark(oklch(40% 0.12 255), oklch(75% 0.12 255));
+
+    --color-surface: color-mix(
+      in oklch,
+      var(--color-bg) 92%,
+      var(--color-accent)
+    );
+
+    --color-border: color-mix(in oklch, var(--color-text) 45%, var(--color-bg));
+
+    --color-muted: color-mix(in oklch, var(--color-text) 70%, var(--color-bg));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family:
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      sans-serif;
+    color: var(--color-text);
+    background: var(--color-bg);
+    line-height: 1.6;
+  }
+
+  input,
+  textarea,
+  button {
+    font: inherit;
+  }
+
+  .site-header {
+    background: var(--color-accent);
+    color: white;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .site-title {
+    margin-bottom: var(--space-1);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  #greeting {
+    margin-bottom: var(--space-2);
+    font-size: 1.75rem;
+  }
+
+  main {
+    max-inline-size: 60rem;
+    margin-inline: auto;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  section {
+    border: 2px solid var(--color-border);
+    border-radius: 6px;
+    padding: var(--space-3) var(--space-4);
+    margin-block-end: var(--space-4);
+    background: var(--color-surface);
+  }
+
+  section h2 {
+    color: var(--color-accent);
+    font-size: 1.5rem;
+    margin-block-end: var(--space-2);
+  }
+
+  p {
+    margin-block-end: var(--space-3);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .nav-link {
+    color: inherit;
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    text-decoration-thickness: 2px;
+  }
+
+  img,
+  svg {
+    max-inline-size: 100%;
+  }
+
+  figure {
+    margin-block: var(--space-3);
+  }
+
+  figcaption {
+    margin-block-start: var(--space-1);
+  }
+
+  table {
+    border-collapse: collapse;
+    inline-size: 100%;
+    margin-block: var(--space-3);
+  }
+
+  th,
+  td {
+    border: 1px solid var(--color-border);
+    padding: var(--space-2);
+    text-align: start;
+  }
+
+  th {
+    background: var(--color-surface);
+  }
+
+  form {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    margin-block-end: var(--space-1);
+  }
+
+  input,
+  textarea {
+    inline-size: 100%;
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    color: var(--color-text);
+    background: var(--color-bg);
+  }
+
+  input:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  textarea {
+    min-block-size: 8rem;
+    resize: vertical;
+  }
+
+  button {
+    justify-self: start;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-accent);
+    border-radius: 4px;
+    background: var(--color-accent);
+    color: white;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: color-mix(in oklch, var(--color-accent) 80%, var(--color-text));
+  }
+
+  #email-hint {
+    display: block;
+    margin-block-start: var(--space-1);
+  }
+
+  svg [fill] {
+    fill: currentColor;
+  }
+
+  @media (max-width: 40rem) {
+    main {
+      padding-inline: var(--space-2);
+    }
+
+    section {
+      padding: var(--space-3);
+    }
+
+    table {
+      font-size: 0.875rem;
+    }
+  }
+}
+
+/* TASK 3: Specificity demonstration */
+@layer components {
+  .nav-link {
+    color: var(--color-accent);
+  }
+
+  nav a[aria-current="location"] {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* TASK 9: Reusable muted-text utility */
+@layer utilities {
+  .text-muted {
+    color: var(--color-muted);
+  }
+}
+
+/* TASK 8: Cascade layer experiment */
+
+@layer base {
+  #greeting.task8-demo {
+    color: red;
+  }
+}
+
+@layer components {
+  .task8-demo {
+    color: blue;
+  }
+}
+
+/* TASK 10: Dark mode and interactive color testing */
+
+@layer components {
+  button[type="submit"]:hover {
+    background: color-mix(in oklch, var(--color-accent) 75%, var(--color-text));
+  }
+
+  button[type="submit"]:active {
+    transform: translateY(1px);
+  }
+
+  svg {
+    color: var(--color-accent);
+  }
+}
+
+/* Task 10: Visible color change */
+@layer components {
+  button[type="submit"] {
+    background: oklch(65% 0.2 145);
+    color: white;
+    border: 2px solid oklch(55% 0.18 145);
+  }
+
+  button[type="submit"]:hover {
+    background: oklch(55% 0.2 145);
+  }
+}
+
+/* TASK 11: Improve accessibility contrast */
+
+@layer utilities {
+  .text-muted,
+  #email-hint {
+    color: var(--color-text);
+  }
+
+  figcaption {
+    color: var(--color-text);
+  }
+
+  .site-header {
+    background: #173b70;
+    color: #ffffff;
+  }
+
+  .site-header a {
+    color: #ffffff;
+  }
+
+  button,
+  button[type="submit"] {
+    background: #173b70;
+    color: #ffffff;
+    border: 2px solid #173b70;
+  }
+
+  button:hover,
+  button[type="submit"]:hover {
+    background: #0b2548;
+    color: #ffffff;
+  }
+}
+
+
+/* ================= Lab 04: Flexbox, Grid, Modules and the DOM ================= */
+
+/* PART A: Flexbox (Tasks 1 to 3) */
+@layer components {
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    padding-block-end: var(--space-3);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  nav ul {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  figure {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  figure figcaption {
+    margin-block-start: 0;
+  }
+}
+
+/* PART A: Grid (Tasks 4 to 5) */
+@layer components {
+  #schedule {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-3);
+    align-items: start;
+  }
+
+  #schedule > p,
+  #schedule > table,
+  #schedule > figure {
+    margin-block: 0;
+  }
+
+  form {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 var(--space-3);
+  }
+
+  form p {
+    margin-block-end: var(--space-3);
+  }
+
+  fieldset {
+    margin-block-end: var(--space-3);
+  }
+
+  form button {
+    justify-self: start;
+  }
+
+  input:not([type="radio"]),
+  textarea {
+    inline-size: 100%;
+  }
+
+  input[type="radio"] {
+    inline-size: auto;
+  }
+}
+
+/* PART B: selected row (Task 9) */
+@layer components {
+  tr.selected th,
+  tr.selected td {
+    background: color-mix(in oklch, var(--color-accent) 20%, var(--color-bg));
+  }
+}
+
+/* Utility used by the grids */
+@layer utilities {
+  .span-all {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Task 6: one media query, single column on narrow screens */
+@media (max-width: 40rem) {
+  #schedule,
+  form {
+    grid-template-columns: 1fr;
+  }
+}
